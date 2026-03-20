@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAYA | AI — مولّد المحتوى الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0c0b;
+  --cream: #f4efe6;
+  --sage: #6b9b6f;
+  --terra: #bf5a32;
+  --sand: #c9aa82;
+  --gold: #e2b93b;
+  --card: #faf6ef;
+  --white: #ffffff;
+  --muted: #8a8278;
+  --border: rgba(201,170,130,0.35);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  font-family: 'Cairo', sans-serif;
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(244,239,230,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 22px;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+.nav-logo span { color: var(--terra); }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+.lang-switcher {
+  display: flex; gap: 4px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 4px;
+}
+.lang-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  padding: 5px 12px;
+  border: none; background: none;
+  border-radius: 100px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: all 0.2s;
+}
+.lang-btn.active { background: var(--ink); color: var(--cream); }
+
+.nav-cta {
+  background: var(--terra);
+  color: white !important;
+  padding: 9px 22px !important;
+  border-radius: 100px;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.nav-cta:hover { background: #a34b28 !important; transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(107,155,111,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 80%, rgba(191,90,50,0.09) 0%, transparent 50%),
+    radial-gradient(ellipse 30% 30% at 10% 60%, rgba(226,185,59,0.07) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 7px 18px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.7s ease both;
+}
+.hero-eyebrow .dot {
+  width: 6px; height: 6px;
+  background: var(--sage);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+h1.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(44px, 7vw, 80px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+h1.hero-title .accent { color: var(--terra); }
+h1.hero-title .underline-gold {
+  position: relative; display: inline-block;
+}
+h1.hero-title .underline-gold::after {
+  content: '';
+  position: absolute; bottom: 4px; left: 0; right: 0;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 3px;
+  transform: scaleX(0);
+  animation: scaleIn 0.5s 0.8s ease forwards;
+}
+
+.hero-subtitle {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px; font-weight: 700;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: #2b2925; transform: translateY(-2px); box-shadow: 0 12px 32px rgba(13,12,11,0.18); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  padding: 16px 36px;
+  border-radius: 100px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px; font-weight: 600;
+  border: 1.5px solid var(--sand);
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none; display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--ink); background: var(--white); }
+
+/* Stats strip */
+.stats-strip {
+  display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+  margin-top: 72px;
+  animation: fadeUp 0.7s 0.4s ease both;
+}
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px; font-weight: 800;
+  color: var(--ink);
+}
+.stat-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ─── SECTION SHARED ─── */
+section { padding: 96px 24px; }
+
+.section-label {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.section-sub {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 17px; color: var(--muted);
+  margin-top: 12px; line-height: 1.7;
+}
+
+/* ─── FEATURES ─── */
+#features { background: var(--ink); }
+
+#features .section-label { color: var(--gold); }
+#features .section-title { color: var(--cream); }
+#features .section-sub { color: rgba(244,239,230,0.55); }
+
+.features-header { text-align: center; margin-bottom: 56px; }
+
+.features-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 32px;
+  transition: background 0.25s, transform 0.25s;
+}
+.feature-card:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); }
+
+.feature-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.fi-sage { background: rgba(107,155,111,0.2); }
+.fi-terra { background: rgba(191,90,50,0.2); }
+.fi-gold { background: rgba(226,185,59,0.2); }
+.fi-sand { background: rgba(201,170,130,0.2); }
+.fi-blue { background: rgba(100,150,220,0.2); }
+.fi-pink { background: rgba(220,100,150,0.2); }
+
+.feature-title {
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.feature-desc {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px; color: rgba(244,239,230,0.5);
+  line-height: 1.7;
+}
+
+/* ─── APP SECTION ─── */
+#app { background: var(--cream); }
+
+.app-wrapper {
+  max-width: 860px; margin: 0 auto;
+}
+
+.app-header { text-align: center; margin-bottom: 48px; }
+
+.app-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 44px;
+  box-shadow: 0 16px 60px rgba(13,12,11,0.08);
+}
+
+.form-row { margin-bottom: 28px; }
+
+label.fl {
+  display: block;
+  font-weight: 700; font-size: 14px;
+  margin-bottom: 10px; color: var(--ink);
+}
+label.fl .opt {
+  font-weight: 400; color: var(--muted); font-size: 13px;
+}
+
+textarea.app-input, input.app-input {
+  width: 100%;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: none;
+}
+textarea.app-input { min-height: 110px; }
+textarea.app-input:focus, input.app-input:focus {
+  outline: none;
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(107,155,111,0.15);
+}
+
+/* Pills */
+.pills { display: flex; flex-wrap: wrap; gap: 9px; }
+.pill {
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--muted);
+  background: var(--white);
+  transition: all 0.2s;
+  user-select: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.pill:hover { border-color: var(--sage); color: var(--sage); }
+.pill.active { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+
+/* Tone grid */
+.tone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px,1fr));
+  gap: 10px;
+}
+.tone-card {
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  border-radius: 13px;
+  padding: 14px 10px;
+  background: var(--white);
+  text-align: center;
+  transition: all 0.2s;
+}
+.tone-card:hover { border-color: var(--terra); }
+.tone-card.active { border-color: var(--terra); background: rgba(191,90,50,0.07); }
+.tone-icon { font-size: 22px; margin-bottom: 5px; }
+.tone-name { font-size: 12px; font-weight: 700; color: var(--ink); }
+
+/* Count */
+.count-row { display: flex; gap: 10px; }
+.count-btn {
+  width: 50px; height: 50px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.count-btn:hover { border-color: var(--sage); color: var(--sage); }
+.count-btn.active { background: var(--ink); border-color: var(--ink); color: var(--gold); }
+
+/* Generate btn */
+.btn-generate {
+  width: 100%; padding: 18px;
+  background: var(--terra);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  font-size: 17px; font-weight: 700;
+  border: none; border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin-top: 8px;
+}
+.btn-generate:hover { background: #a34b28; transform: translateY(-1px); box-shadow: 0 10px 28px rgba(191,90,50,0.3); }
+.btn-generate:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* Loading bar */
+.loading-bar {
+  height: 3px; background: var(--border); border-radius: 2px;
+  overflow: hidden; margin: 16px 0; display: none;
+}
+.loading-bar.show { display: block; }
+.loading-bar::after {
+  content: ''; display: block; height: 100%; width: 40%;
+  background: linear-gradient(90deg, var(--sage), var(--terra));
+  border-radius: 2px;
+  animation: slide 1.1s ease-in-out infinite;
+}
+
+/* Error */
+.error-box {
+  background: rgba(191,90,50,0.08);
+  border: 1.5px solid rgba(191,90,50,0.28);
+  border-radius: 12px; padding: 14px 18px;
+  color: var(--terra); font-size: 14px;
+  display: none; margin-top: 14px;
+}
+.error-box.show { display: block; }
+
+/* Results */
+.results-section { margin-top: 36px; display: none; }
+.results-section.show { display: block; animation: fadeUp 0.5s ease; }
+
+.results-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px;
+}
+.results-title { font-size: 17px; font-weight: 700; }
+.platform-tag {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px;
+  padding: 5px 14px; border-radius: 100px;
+  background: rgba(107,155,111,0.15);
+  color: var(--sage);
+}
+
+.posts-grid { display: flex; flex-direction: column; gap: 16px; }
+
+.post-card {
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  transition: box-shadow 0.2s;
+}
+.post-card:hover { box-shadow: 0 6px 24px rgba(13,12,11,0.07); }
+
+.post-number {
+  position: absolute; top: -11px; right: 20px;
+  background: var(--terra); color: white;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 12px; border-radius: 100px;
+}
+
+.post-text {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px; line-height: 1.95;
+  color: #2a2825; white-space: pre-wrap; word-break: break-word;
+}
+
+.post-actions {
+  display: flex; gap: 10px;
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid rgba(201,170,130,0.25);
+}
+
+.btn-copy {
+  flex: 1; padding: 9px 16px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--muted);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-copy:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.btn-copy.copied { background: var(--sage); color: white; border-color: var(--sage); }
+
+.btn-save-post {
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--muted);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-save-post:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.btn-save-post.saved { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+/* ─── HISTORY ─── */
+#history { background: var(--white); }
+
+.history-header {
+  max-width: 860px; margin: 0 auto 36px;
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+
+.btn-clear-all {
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--terra);
+  background: none; border: none; cursor: pointer;
+  padding: 8px 16px;
+  border: 1px solid rgba(191,90,50,0.3);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.btn-clear-all:hover { background: rgba(191,90,50,0.07); }
+
+.history-grid {
+  max-width: 860px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.history-item {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+
+.history-meta {
+  flex: 1; min-width: 0;
+}
+
+.history-platform {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--terra);
+  margin-bottom: 5px;
+}
+
+.history-text {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px; color: #4a4640;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 80px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+
+.history-date {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; color: var(--muted);
+  margin-top: 8px;
+}
+
+.history-actions { display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+
+.btn-hist {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-family: 'Cairo', sans-serif;
+  font-size: 12px; font-weight: 600;
+  color: var(--muted);
+  cursor: pointer; transition: all 0.2s;
+  white-space: nowrap;
+}
+.btn-hist:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+
+.btn-hist-del:hover { background: var(--terra); color: white; border-color: var(--terra); }
+
+.empty-history {
+  text-align: center; padding: 60px 24px;
+  color: var(--muted);
+  font-family: 'Tajawal', sans-serif; font-size: 16px;
+}
+.empty-history .emoji { font-size: 36px; margin-bottom: 12px; display: block; }
+
+/* ─── PRICING ─── */
+#pricing { background: var(--cream); }
+
+.pricing-header { text-align: center; margin-bottom: 56px; }
+
+.pricing-grid {
+  max-width: 900px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.price-card {
+  background: var(--card);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: 36px 30px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.price-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(13,12,11,0.1); }
+.price-card.featured {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.badge-pop {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--gold); color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  padding: 4px 16px; border-radius: 100px;
+  white-space: nowrap;
+}
+
+.plan-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 16px;
+}
+.price-card.featured .plan-name { color: rgba(244,239,230,0.5); }
+
+.plan-price {
+  font-family: 'Syne', sans-serif;
+  font-size: 46px; font-weight: 800;
+  line-height: 1; color: var(--ink);
+  margin-bottom: 4px;
+}
+.price-card.featured .plan-price { color: var(--cream); }
+
+.plan-price sup { font-size: 22px; vertical-align: super; }
+.plan-period {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 28px;
+}
+.price-card.featured .plan-period { color: rgba(244,239,230,0.45); }
+
+.plan-features { list-style: none; margin-bottom: 32px; }
+.plan-features li {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 14px; color: #5a554f;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.price-card.featured .plan-features li { color: rgba(244,239,230,0.7); border-color: rgba(255,255,255,0.08); }
+.plan-features li::before {
+  content: '✓';
+  width: 20px; height: 20px;
+  background: rgba(107,155,111,0.2);
+  color: var(--sage);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  flex-shrink: 0;
+}
+.price-card.featured .plan-features li::before {
+  background: rgba(226,185,59,0.2);
+  color: var(--gold);
+}
+
+.btn-plan {
+  width: 100%; padding: 14px;
+  border-radius: 12px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: all 0.2s; border: none;
+}
+.btn-plan-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--ink);
+}
+.btn-plan-outline:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.btn-plan-fill {
+  background: var(--terra);
+  color: white;
+}
+.btn-plan-fill:hover { background: #a34b28; }
+.btn-plan-dark {
+  background: rgba(255,255,255,0.1);
+  color: var(--cream);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-plan-dark:hover { background: rgba(255,255,255,0.18); }
+
+/* ─── CTA SECTION ─── */
+#cta {
+  background: var(--ink);
+  text-align: center;
+  padding: 100px 24px;
+}
+#cta .section-title { color: var(--cream); }
+#cta .section-sub { color: rgba(244,239,230,0.5); max-width: 480px; margin: 12px auto 40px; }
+
+/* WhatsApp float */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 200;
+  width: 58px; height: 58px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: fadeUp 1s ease both;
+}
+.whatsapp-btn:hover { transform: scale(1.1); box-shadow: 0 12px 32px rgba(37,211,102,0.5); }
+.whatsapp-btn svg { width: 30px; height: 30px; fill: white; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #0a0908;
+  padding: 36px 48px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+}
+.footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800;
+  color: rgba(244,239,230,0.7);
+}
+.footer-logo span { color: var(--terra); }
+.footer-copy {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px; color: rgba(244,239,230,0.3);
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes slide {
+  0% { transform: translateX(-250%); }
+  100% { transform: translateX(400%); }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+  .app-card { padding: 24px 18px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">WAYA<span>|</span>AI</div>
+  <div class="nav-links">
+    <a href="#features" data-i18n="nav_features">المميزات</a>
+    <a href="#app" data-i18n="nav_app">الأداة</a>
+    <a href="#history" data-i18n="nav_history">المحفوظات</a>
+    <a href="#pricing" data-i18n="nav_pricing">الأسعار</a>
+    <a href="#cta" class="nav-cta" data-i18n="nav_start">ابدأ الآن</a>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('ar')">AR</button>
+    <button class="lang-btn" onclick="setLang('fr')">FR</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">
+    <span class="dot"></span>
+    <span data-i18n="hero_badge">مدعوم بالذكاء الاصطناعي</span>
+  </div>
+  <h1 class="hero-title">
+    <span data-i18n="hero_h1_1">اكتب فكرتك</span><br>
+    <span class="accent" data-i18n="hero_h1_2">نكتب</span>
+    <span> </span>
+    <span class="underline-gold" data-i18n="hero_h1_3">المحتوى</span>
+  </h1>
+  <p class="hero-subtitle" data-i18n="hero_sub">أداة ذكاء اصطناعي تولّد بوستات احترافية لكل منصة — بالعربية والفرنسية والإنجليزية — في ثوانٍ</p>
+  <div class="hero-btns">
+    <a href="#app" class="btn-primary" data-i18n="hero_cta1">جرّب مجاناً ←</a>
+    <a href="#pricing" class="btn-secondary" data-i18n="hero_cta2">الأسعار</a>
+  </div>
+  <div class="stats-strip">
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label" data-i18n="stat1">لغات مدعومة</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label" data-i18n="stat2">منصات سوشيال</div></div>
+    <div class="stat"><div class="stat-num">6</div><div class="stat-label" data-i18n="stat3">أساليب كتابة</div></div>
+    <div class="stat"><div class="stat-num">∞</div><div class="stat-label" data-i18n="stat4">إبداع بلا حدود</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header">
+    <div class="section-label" data-i18n="feat_label">المميزات</div>
+    <h2 class="section-title" style="color:var(--cream)" data-i18n="feat_title">كل ما تحتاجه في أداة واحدة</h2>
+    <p class="section-sub" data-i18n="feat_sub">صُمّمت لصنّاع المحتوى وأصحاب المشاريع الصغيرة</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon fi-sage">🌍</div>
+      <div class="feature-title" data-i18n="f1t">ثلاث لغات</div>
+      <div class="feature-desc" data-i18n="f1d">عربي، فرنسي، إنجليزي — اختر لغة الجمهور المستهدف</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-terra">📱</div>
+      <div class="feature-title" data-i18n="f2t">كل المنصات</div>
+      <div class="feature-desc" data-i18n="f2d">Instagram, Facebook, Twitter, LinkedIn, TikTok — محتوى مخصص لكل منصة</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-gold">🎭</div>
+      <div class="feature-title" data-i18n="f3t">6 أساليب كتابة</div>
+      <div class="feature-desc" data-i18n="f3d">من الودّي الشخصي إلى الاحترافي الرسمي — أنت من يقرر</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-sand">💾</div>
+      <div class="feature-title" data-i18n="f4t">حفظ المحتوى</div>
+      <div class="feature-desc" data-i18n="f4d">احفظ أفضل بوستاتك وارجع إليها في أي وقت</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-blue">⚡</div>
+      <div class="feature-title" data-i18n="f5t">توليد فوري</div>
+      <div class="feature-desc" data-i18n="f5d">بوستات جاهزة في ثوانٍ — وفّر ساعات من الكتابة</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon fi-pink">📋</div>
+      <div class="feature-title" data-i18n="f6t">نسخ بضغطة</div>
+      <div class="feature-desc" data-i18n="f6d">انسخ أي بوست مباشرة وانشره بدون عناء</div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="app-wrapper">
+    <div class="app-header">
+      <div class="section-label" data-i18n="app_label">الأداة</div>
+      <h2 class="section-title" data-i18n="app_title">ولّد محتواك الآن</h2>
+      <p class="section-sub" data-i18n="app_sub">أدخل فكرتك واترك الذكاء الاصطناعي يكمل الباقي</p>
+    </div>
+
+    <div class="app-card">
+
+      <!-- Topic -->
+      <div class="form-row">
+        <label class="fl"><span data-i18n="lbl_topic">الموضوع أو الفكرة</span> <span style="color:var(--terra)">*</span></label>
+        <textarea id="topic" class="app-input" data-i18n-ph="ph_topic" placeholder="مثال: عروض رمضان، نصائح للنوم، إطلاق منتج جديد..."></textarea>
+      </div>
+
+      <!-- Output Language -->
+      <div class="form-row">
+        <label class="fl" data-i18n="lbl_outlang">لغة البوست</label>
+        <div class="pills" id="outLangs">
+          <div class="pill active" data-val="العربية">🇩🇿 العربية</div>
+          <div class="pill" data-val="Français">🇫🇷 Français</div>
+          <div class="pill" data-val="English">🇬🇧 English</div>
+        </div>
+      </div>
+
+      <!-- Platform -->
+      <div class="form-row">
+        <label class="fl" data-i18n="lbl_platform">المنصة</label>
+        <div class="pills" id="platforms">
+          <div class="pill active" data-val="Instagram">📸 Instagram</div>
+          <div class="pill" data-val="Facebook">👥 Facebook</div>
+          <div class="pill" data-val="Twitter/X">🐦 Twitter/X</div>
+          <div class="pill" data-val="LinkedIn">💼 LinkedIn</div>
+          <div class="pill" data-val="TikTok">🎵 TikTok</div>
+        </div>
+      </div>
+
+      <!-- Tone -->
+      <div class="form-row">
+        <label class="fl" data-i18n="lbl_tone">أسلوب الكتابة</label>
+        <div class="tone-grid" id="tones">
+          <div class="tone-card active" data-val="ودّي وقريب" data-val-fr="Amical" data-val-en="Friendly">
+            <div class="tone-icon">🤝</div>
+            <div class="tone-name" data-i18n="tone1">ودّي</div>
+          </div>
+          <div class="tone-card" data-val="احترافي ورسمي" data-val-fr="Professionnel" data-val-en="Professional">
+            <div class="tone-icon">👔</div>
+            <div class="tone-name" data-i18n="tone2">احترافي</div>
+          </div>
+          <div class="tone-card" data-val="مرح وخفيف" data-val-fr="Amusant" data-val-en="Playful">
+            <div class="tone-icon">😄</div>
+            <div class="tone-name" data-i18n="tone3">مرح</div>
+          </div>
+          <div class="tone-card" data-val="محفّز وملهم" data-val-fr="Inspirant" data-val-en="Inspiring">
+            <div class="tone-icon">🔥</div>
+            <div class="tone-name" data-i18n="tone4">محفّز</div>
+          </div>
+          <div class="tone-card" data-val="تعليمي ومفيد" data-val-fr="Éducatif" data-val-en="Educational">
+            <div class="tone-icon">📚</div>
+            <div class="tone-name" data-i18n="tone5">تعليمي</div>
+          </div>
+          <div class="tone-card" data-val="مشوّق وفضولي" data-val-fr="Intrigant" data-val-en="Intriguing">
+            <div class="tone-icon">🤔</div>
+            <div class="tone-name" data-i18n="tone6">مشوّق</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Count -->
+      <div class="form-row">
+        <label class="fl" data-i18n="lbl_count">عدد البوستات</label>
+        <div class="count-row" id="counts">
+          <button class="count-btn" data-val="1">1</button>
+          <button class="count-btn active" data-val="3">3</button>
+          <button class="count-btn" data-val="5">5</button>
+        </div>
+      </div>
+
+      <!-- Extra -->
+      <div class="form-row">
+        <label class="fl"><span data-i18n="lbl_extra">معلومات إضافية</span> <span class="opt" data-i18n="optional">(اختياري)</span></label>
+        <input type="text" id="extra" class="app-input" data-i18n-ph="ph_extra" placeholder="اسم البراند، الجمهور، هاشتاقات مفضّلة...">
+      </div>
+
+      <!-- Generate -->
+      <button class="btn-generate" id="generateBtn" onclick="generateContent()">
+        <span>✦</span>
+        <span id="btnText" data-i18n="btn_gen">ولّد المحتوى الآن</span>
+      </button>
+
+      <div class="loading-bar" id="loadingBar"></div>
+      <div class="error-box" id="errorBox"></div>
+
+      <!-- Results -->
+      <div class="results-section" id="resultsSection">
+        <div class="results-header">
+          <div class="results-title" data-i18n="res_title">✦ البوستات الجاهزة</div>
+          <div class="platform-tag" id="platformTag"></div>
+        </div>
+        <div class="posts-grid" id="postsGrid"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history">
+  <div class="history-header">
+    <div>
+      <div class="section-label" data-i18n="hist_label">المحفوظات</div>
+      <h2 class="section-title" data-i18n="hist_title">بوستاتك المحفوظة</h2>
+    </div>
+    <button class="btn-clear-all" onclick="clearAllHistory()" data-i18n="hist_clear">حذف الكل</button>
+  </div>
+  <div class="history-grid" id="historyGrid">
+    <div class="empty-history">
+      <span class="emoji">📂</span>
+      <span data-i18n="hist_empty">لا توجد بوستات محفوظة بعد</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header">
+    <div class="section-label" data-i18n="price_label">الأسعار</div>
+    <h2 class="section-title" data-i18n="price_title">اختر خطتك</h2>
+    <p class="section-sub" data-i18n="price_sub">جميع الخطط تشمل وصولاً كاملاً للأداة</p>
+  </div>
+  <div class="pricing-grid">
+
+    <!-- Free -->
+    <div class="price-card">
+      <div class="plan-name" data-i18n="plan1_name">مجاني</div>
+      <div class="plan-price"><sup>$</sup>0</div>
+      <div class="plan-period" data-i18n="plan1_period">للأبد مجاناً</div>
+      <ul class="plan-features">
+        <li data-i18n="p1f1">5 توليدات/يوم</li>
+        <li data-i18n="p1f2">3 منصات</li>
+        <li data-i18n="p1f3">لغة واحدة</li>
+        <li data-i18n="p1f4">حفظ 5 بوستات</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline" onclick="openWhatsApp()" data-i18n="plan_start">ابدأ مجاناً</button>
+    </div>
+
+    <!-- Pro -->
+    <div class="price-card featured">
+      <div class="badge-pop" data-i18n="badge_pop">الأكثر طلباً ⭐</div>
+      <div class="plan-name" data-i18n="plan2_name">احترافي</div>
+      <div class="plan-price"><sup>$</sup>9</div>
+      <div class="plan-period" data-i18n="plan2_period">شهرياً</div>
+      <ul class="plan-features">
+        <li data-i18n="p2f1">توليدات غير محدودة</li>
+        <li data-i18n="p2f2">جميع المنصات</li>
+        <li data-i18n="p2f3">3 لغات</li>
+        <li data-i18n="p2f4">حفظ غير محدود</li>
+        <li data-i18n="p2f5">دعم أولوية</li>
+      </ul>
+      <button class="btn-plan btn-plan-fill" onclick="openWhatsApp()" data-i18n="plan_sub">اشترك الآن</button>
+    </div>
+
+    <!-- Business -->
+    <div class="price-card">
+      <div class="plan-name" data-i18n="plan3_name">أعمال</div>
+      <div class="plan-price"><sup>$</sup>25</div>
+      <div class="plan-period" data-i18n="plan3_period">شهرياً</div>
+      <ul class="plan-features">
+        <li data-i18n="p3f1">كل مميزات Pro</li>
+        <li data-i18n="p3f2">5 مستخدمين</li>
+        <li data-i18n="p3f3">تخصيص البراند</li>
+        <li data-i18n="p3f4">تقارير الأداء</li>
+        <li data-i18n="p3f5">دعم 24/7</li>
+      </ul>
+      <button class="btn-plan btn-plan-outline" onclick="openWhatsApp()" data-i18n="plan_contact">تواصل معنا</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-label" style="color:var(--gold)" data-i18n="cta_label">ابدأ اليوم</div>
+  <h2 class="section-title" data-i18n="cta_title">محتواك الأفضل على<br>بُعد ضغطة واحدة</h2>
+  <p class="section-sub" data-i18n="cta_sub">انضم لآلاف صنّاع المحتوى الذين يوفّرون ساعات كل أسبوع</p>
+  <a href="#app" class="btn-primary" data-i18n="cta_btn">ابدأ مجاناً الآن ←</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">WAYA<span>|</span>AI</div>
+  <div class="footer-copy" data-i18n="footer_copy">© 2025 WAYA AI · جميع الحقوق محفوظة</div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="whatsapp-btn" id="waBtn" href="#" target="_blank" title="تواصل معنا على واتساب">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ─── i18n ───
+const LANG = {
+  ar: {
+    nav_features:'المميزات', nav_app:'الأداة', nav_history:'المحفوظات', nav_pricing:'الأسعار', nav_start:'ابدأ الآن',
+    hero_badge:'مدعوم بالذكاء الاصطناعي', hero_h1_1:'اكتب فكرتك', hero_h1_2:'نكتب', hero_h1_3:'المحتوى',
+    hero_sub:'أداة ذكاء اصطناعي تولّد بوستات احترافية لكل منصة — بالعربية والفرنسية والإنجليزية — في ثوانٍ',
+    hero_cta1:'جرّب مجاناً ←', hero_cta2:'الأسعار',
+    stat1:'لغات مدعومة', stat2:'منصات سوشيال', stat3:'أساليب كتابة', stat4:'إبداع بلا حدود',
+    feat_label:'المميزات', feat_title:'كل ما تحتاجه في أداة واحدة', feat_sub:'صُمّمت لصنّاع المحتوى وأصحاب المشاريع الصغيرة',
+    f1t:'ثلاث لغات', f1d:'عربي، فرنسي، إنجليزي — اختر لغة جمهورك',
+    f2t:'كل المنصات', f2d:'Instagram, Facebook, Twitter, LinkedIn, TikTok',
+    f3t:'6 أساليب كتابة', f3d:'من الودّي إلى الاحترافي — أنت من يقرر',
+    f4t:'حفظ المحتوى', f4d:'احفظ أفضل بوستاتك وارجع إليها في أي وقت',
+    f5t:'توليد فوري', f5d:'بوستات جاهزة في ثوانٍ — وفّر ساعات من الكتابة',
+    f6t:'نسخ بضغطة', f6d:'انسخ أي بوست مباشرة وانشره بدون عناء',
+    app_label:'الأداة', app_title:'ولّد محتواك الآن', app_sub:'أدخل فكرتك واترك الذكاء الاصطناعي يكمل الباقي',
+    lbl_topic:'الموضوع أو الفكرة', ph_topic:'مثال: عروض رمضان، نصائح للنوم، إطلاق منتج جديد...',
+    lbl_outlang:'لغة البوست', lbl_platform:'المنصة', lbl_tone:'أسلوب الكتابة', lbl_count:'عدد البوستات',
+    lbl_extra:'معلومات إضافية', optional:'(اختياري)', ph_extra:'اسم البراند، الجمهور، هاشتاقات...',
+    btn_gen:'ولّد المحتوى الآن', btn_generating:'جاري التوليد...',
+    tone1:'ودّي', tone2:'احترافي', tone3:'مرح', tone4:'محفّز', tone5:'تعليمي', tone6:'مشوّق',
+    res_title:'✦ البوستات الجاهزة', btn_copy:'📋 نسخ', btn_copied:'✓ تم', btn_save:'🔖 حفظ', btn_saved:'✓ محفوظ',
+    hist_label:'المحفوظات', hist_title:'بوستاتك المحفوظة', hist_clear:'حذف الكل',
+    hist_empty:'لا توجد بوستات محفوظة بعد', hist_copy:'نسخ', hist_del:'حذف',
+    price_label:'الأسعار', price_title:'اختر خطتك', price_sub:'جميع الخطط تشمل وصولاً كاملاً للأداة',
+    plan1_name:'مجاني', plan1_period:'للأبد مجاناً',
+    p1f1:'5 توليدات/يوم', p1f2:'3 منصات', p1f3:'لغة واحدة', p1f4:'حفظ 5 بوستات',
+    plan2_name:'احترافي', plan2_period:'شهرياً', badge_pop:'الأكثر طلباً ⭐',
+    p2f1:'توليدات غير محدودة', p2f2:'جميع المنصات', p2f3:'3 لغات', p2f4:'حفظ غير محدود', p2f5:'دعم أولوية',
+    plan3_name:'أعمال', plan3_period:'شهرياً',
+    p3f1:'كل مميزات Pro', p3f2:'5 مستخدمين', p3f3:'تخصيص البراند', p3f4:'تقارير الأداء', p3f5:'دعم 24/7',
+    plan_start:'ابدأ مجاناً', plan_sub:'اشترك الآن', plan_contact:'تواصل معنا',
+    cta_label:'ابدأ اليوم', cta_title:'محتواك الأفضل على<br>بُعد ضغطة واحدة',
+    cta_sub:'انضم لآلاف صنّاع المحتوى الذين يوفّرون ساعات كل أسبوع', cta_btn:'ابدأ مجاناً الآن ←',
+    footer_copy:'© 2025 WAYA AI · جميع الحقوق محفوظة',
+    err_topic:'يرجى كتابة موضوع أو فكرة أولاً 📝', err_api:'حدث خطأ: ',
+  },
+  fr: {
+    nav_features:'Fonctionnalités', nav_app:'Outil', nav_history:'Historique', nav_pricing:'Tarifs', nav_start:'Commencer',
+    hero_badge:'Propulsé par l\'IA', hero_h1_1:'Donnez l\'idée', hero_h1_2:'On crée', hero_h1_3:'le contenu',
+    hero_sub:'Un outil IA qui génère des publications professionnelles pour chaque réseau — en arabe, français et anglais — en quelques secondes',
+    hero_cta1:'Essai gratuit ←', hero_cta2:'Tarifs',
+    stat1:'Langues', stat2:'Plateformes', stat3:'Styles', stat4:'Créativité infinie',
+    feat_label:'FONCTIONNALITÉS', feat_title:'Tout ce qu\'il vous faut', feat_sub:'Conçu pour les créateurs de contenu et les PME',
+    f1t:'Trois langues', f1d:'Arabe, français, anglais — choisissez la langue de votre audience',
+    f2t:'Toutes les plateformes', f2d:'Instagram, Facebook, Twitter, LinkedIn, TikTok',
+    f3t:'6 styles d\'écriture', f3d:'Du ton amical au professionnel — vous choisissez',
+    f4t:'Sauvegarde', f4d:'Retrouvez vos meilleures publications à tout moment',
+    f5t:'Génération instantanée', f5d:'Des posts prêts en secondes — gagnez des heures',
+    f6t:'Copie en un clic', f6d:'Copiez et publiez directement sans effort',
+    app_label:'OUTIL', app_title:'Générez votre contenu', app_sub:'Entrez votre idée, l\'IA fait le reste',
+    lbl_topic:'Sujet ou idée', ph_topic:'Ex: offres Ramadan, conseils sommeil, lancement produit...',
+    lbl_outlang:'Langue du post', lbl_platform:'Plateforme', lbl_tone:'Style d\'écriture', lbl_count:'Nombre de posts',
+    lbl_extra:'Informations supplémentaires', optional:'(optionnel)', ph_extra:'Nom de marque, audience, hashtags...',
+    btn_gen:'Générer maintenant', btn_generating:'Génération en cours...',
+    tone1:'Amical', tone2:'Professionnel', tone3:'Amusant', tone4:'Inspirant', tone5:'Éducatif', tone6:'Intrigant',
+    res_title:'✦ Posts générés', btn_copy:'📋 Copier', btn_copied:'✓ Copié', btn_save:'🔖 Sauvegarder', btn_saved:'✓ Sauvegardé',
+    hist_label:'HISTORIQUE', hist_title:'Posts sauvegardés', hist_clear:'Tout supprimer',
+    hist_empty:'Aucun post sauvegardé pour l\'instant', hist_copy:'Copier', hist_del:'Supprimer',
+    price_label:'TARIFS', price_title:'Choisissez votre plan', price_sub:'Tous les plans incluent un accès complet',
+    plan1_name:'Gratuit', plan1_period:'Pour toujours',
+    p1f1:'5 générations/jour', p1f2:'3 plateformes', p1f3:'1 langue', p1f4:'5 posts sauvegardés',
+    plan2_name:'Pro', plan2_period:'/mois', badge_pop:'Le plus populaire ⭐',
+    p2f1:'Générations illimitées', p2f2:'Toutes les plateformes', p2f3:'3 langues', p2f4:'Sauvegarde illimitée', p2f5:'Support prioritaire',
+    plan3_name:'Business', plan3_period:'/mois',
+    p3f1:'Tout Pro inclus', p3f2:'5 utilisateurs', p3f3:'Personnalisation marque', p3f4:'Rapports performance', p3f5:'Support 24/7',
+    plan_start:'Commencer gratuitement', plan_sub:'S\'abonner', plan_contact:'Nous contacter',
+    cta_label:'COMMENCER', cta_title:'Votre meilleur contenu<br>à portée de clic',
+    cta_sub:'Rejoignez des milliers de créateurs qui gagnent des heures chaque semaine', cta_btn:'Essai gratuit ←',
+    footer_copy:'© 2025 WAYA AI · Tous droits réservés',
+    err_topic:'Veuillez entrer un sujet ou une idée 📝', err_api:'Erreur: ',
+  },
+  en: {
+    nav_features:'Features', nav_app:'Tool', nav_history:'History', nav_pricing:'Pricing', nav_start:'Get Started',
+    hero_badge:'Powered by AI', hero_h1_1:'Share your idea', hero_h1_2:'We write', hero_h1_3:'the content',
+    hero_sub:'An AI tool that generates professional posts for every platform — in Arabic, French & English — in seconds',
+    hero_cta1:'Try for free ←', hero_cta2:'Pricing',
+    stat1:'Languages', stat2:'Platforms', stat3:'Writing styles', stat4:'Limitless creativity',
+    feat_label:'FEATURES', feat_title:'Everything you need in one tool', feat_sub:'Built for content creators and small businesses',
+    f1t:'Three Languages', f1d:'Arabic, French, English — target any audience',
+    f2t:'All Platforms', f2d:'Instagram, Facebook, Twitter, LinkedIn, TikTok',
+    f3t:'6 Writing Styles', f3d:'From friendly to professional — you decide the tone',
+    f4t:'Save Content', f4d:'Save your best posts and access them anytime',
+    f5t:'Instant Generation', f5d:'Posts ready in seconds — save hours of writing',
+    f6t:'One-Click Copy', f6d:'Copy any post directly and publish without hassle',
+    app_label:'TOOL', app_title:'Generate your content now', app_sub:'Enter your idea and let AI do the rest',
+    lbl_topic:'Topic or idea', ph_topic:'E.g. Ramadan deals, sleep tips, new product launch...',
+    lbl_outlang:'Post language', lbl_platform:'Platform', lbl_tone:'Writing style', lbl_count:'Number of posts',
+    lbl_extra:'Additional info', optional:'(optional)', ph_extra:'Brand name, audience, preferred hashtags...',
+    btn_gen:'Generate now', btn_generating:'Generating...',
+    tone1:'Friendly', tone2:'Professional', tone3:'Playful', tone4:'Inspiring', tone5:'Educational', tone6:'Intriguing',
+    res_title:'✦ Generated Posts', btn_copy:'📋 Copy', btn_copied:'✓ Copied', btn_save:'🔖 Save', btn_saved:'✓ Saved',
+    hist_label:'HISTORY', hist_title:'Saved Posts', hist_clear:'Clear all',
+    hist_empty:'No saved posts yet', hist_copy:'Copy', hist_del:'Delete',
+    price_label:'PRICING', price_title:'Choose your plan', price_sub:'All plans include full access to the tool',
+    plan1_name:'Free', plan1_period:'Forever',
+    p1f1:'5 generations/day', p1f2:'3 platforms', p1f3:'1 language', p1f4:'Save 5 posts',
+    plan2_name:'Pro', plan2_period:'/month', badge_pop:'Most popular ⭐',
+    p2f1:'Unlimited generations', p2f2:'All platforms', p2f3:'3 languages', p2f4:'Unlimited saves', p2f5:'Priority support',
+    plan3_name:'Business', plan3_period:'/month',
+    p3f1:'All Pro features', p3f2:'5 users', p3f3:'Brand customization', p3f4:'Performance reports', p3f5:'24/7 support',
+    plan_start:'Start free', plan_sub:'Subscribe now', plan_contact:'Contact us',
+    cta_label:'START TODAY', cta_title:'Your best content<br>one click away',
+    cta_sub:'Join thousands of creators saving hours every week', cta_btn:'Get started free ←',
+    footer_copy:'© 2025 WAYA AI · All rights reserved',
+    err_topic:'Please enter a topic or idea 📝', err_api:'Error: ',
+  }
+};
+
+let currentLang = 'ar';
+let selectedOutLang = 'العربية';
+let selectedPlatform = 'Instagram';
+let selectedTone = 'ودّي وقريب';
+let selectedCount = 3;
+
+function t(key) { return LANG[currentLang][key] || LANG['ar'][key] || key; }
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent.toLowerCase().includes(lang));
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (LANG[lang][key] !== undefined) el.innerHTML = LANG[lang][key];
+  });
+
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (LANG[lang][key]) el.placeholder = LANG[lang][key];
+  });
+
+  // Update tone names
+  document.querySelectorAll('#tones .tone-card').forEach((c,i) => {
+    const nameEl = c.querySelector('.tone-name');
+    if (nameEl) nameEl.textContent = t('tone'+(i+1));
+  });
+}
+
+// ─── Pill / Tone / Count interactions ───
+document.querySelectorAll('#outLangs .pill').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('#outLangs .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    selectedOutLang = p.dataset.val;
+  };
+});
+
+document.querySelectorAll('#platforms .pill').forEach(p => {
+  p.onclick = () => {
+    document.querySelectorAll('#platforms .pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    selectedPlatform = p.dataset.val;
+  };
+});
+
+document.querySelectorAll('#tones .tone-card').forEach(c => {
+  c.onclick = () => {
+    document.querySelectorAll('#tones .tone-card').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    const toneKey = 'data-val' + (currentLang === 'fr' ? '-fr' : currentLang === 'en' ? '-en' : '');
+    selectedTone = c.getAttribute(toneKey) || c.dataset.val;
+  };
+});
+
+document.querySelectorAll('#counts .count-btn').forEach(c => {
+  c.onclick = () => {
+    document.querySelectorAll('#counts .count-btn').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    selectedCount = parseInt(c.dataset.val);
+  };
+});
+
+// ─── Generate ───
+async function generateContent() {
+  const topic = document.getElementById('topic').value.trim();
+  const extra = document.getElementById('extra').value.trim();
+
+  if (!topic) { showError(t('err_topic')); return; }
+
+  const btn = document.getElementById('generateBtn');
+  const btnText = document.getElementById('btnText');
+  const loading = document.getElementById('loadingBar');
+  const errorBox = document.getElementById('errorBox');
+  const resultsSection = document.getElementById('resultsSection');
+
+  btn.disabled = true;
+  btnText.textContent = t('btn_generating');
+  loading.classList.add('show');
+  errorBox.classList.remove('show');
+  resultsSection.classList.remove('show');
+
+  const langMap = { 'العربية': 'Arabic', 'Français': 'French', 'English': 'English' };
+  const outLangEn = langMap[selectedOutLang] || 'Arabic';
+
+  const prompt = `You are an expert social media content strategist specializing in ${outLangEn} content.
+
+Task: Write ${selectedCount} unique, ready-to-publish post${selectedCount>1?'s':''} for ${selectedPlatform}.
+
+Topic: ${topic}
+${extra ? `Additional context: ${extra}` : ''}
+Tone/Style: ${selectedTone}
+Output language: ${outLangEn} (write the posts entirely in ${outLangEn})
+
+Requirements:
+- Each post must have a different angle and approach
+- Include relevant emojis naturally
+- Add appropriate hashtags (mix of ${outLangEn} and English) at the end of each post
+- Make content engaging and encourage interaction
+- Respect ${selectedPlatform}'s style and typical length
+- No preamble or explanation — only the posts
+
+Format (use exactly this, no extra text):
+
+POST_1:
+[full post content]
+
+POST_2:
+[full post content]
+
+(continue for all ${selectedCount} posts)`;
+
+  try {
+    const response = await fetch('/.netlify/functions/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error?.message || 'API error');
+
+    const text = data.content?.[0]?.text || '';
+    const posts = parsePosts(text, selectedCount);
+    if (!posts.length) throw new Error('No posts generated, please try again');
+
+    renderPosts(posts);
+  } catch (err) {
+    showError(t('err_api') + err.message);
+  } finally {
+    btn.disabled = false;
+    btnText.textContent = t('btn_gen');
+    loading.classList.remove('show');
+  }
+}
+
+function parsePosts(text, count) {
+  const posts = [];
+  for (let i = 1; i <= count; i++) {
+    const regex = new RegExp(`POST_${i}:[\\s\\S]*?\\n([\\s\\S]*?)(?=POST_${i+1}:|$)`, 'i');
+    const match = text.match(regex);
+    if (match) { posts.push(match[1].trim()); continue; }
+    const regex2 = new RegExp(`POST_${i}:\\s*([\\s\\S]*?)(?=POST_${i+1}:|$)`, 'i');
+    const m2 = text.match(regex2);
+    if (m2) posts.push(m2[1].trim());
+  }
+  if (!posts.length) {
+    return text.split(/\n{2,}/).filter(p => p.trim().length > 20).slice(0, count);
+  }
+  return posts;
+}
+
+function renderPosts(posts) {
+  const grid = document.getElementById('postsGrid');
+  const section = document.getElementById('resultsSection');
+  document.getElementById('platformTag').textContent = selectedPlatform;
+  grid.innerHTML = '';
+
+  posts.forEach((post, i) => {
+    const card = document.createElement('div');
+    card.className = 'post-card';
+    card.innerHTML = `
+      <div class="post-number">${t('tone1').includes('ودّي') || currentLang === 'ar' ? 'بوست' : 'Post'} ${i+1}</div>
+      <div class="post-text">${escHtml(post)}</div>
+      <div class="post-actions">
+        <button class="btn-copy" onclick="copyPost(this,'${escAttr(post)}')">${t('btn_copy')}</button>
+        <button class="btn-save-post" onclick="savePost(this,'${escAttr(post)}')">${t('btn_save')}</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  section.classList.add('show');
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyPost(btn, text) {
+  const decoded = text.replace(/\\n/g, '\n').replace(/\\'/g, "'");
+  navigator.clipboard.writeText(decoded).then(() => {
+    btn.textContent = t('btn_copied');
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = t('btn_copy'); btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ─── History ───
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('waya_history') || '[]'); } catch { return []; }
+}
+function setHistory(h) {
+  try { localStorage.setItem('waya_history', JSON.stringify(h)); } catch {}
+}
+
+function savePost(btn, text) {
+  const decoded = text.replace(/\\n/g, '\n').replace(/\\'/g, "'");
+  const history = getHistory();
+  history.unshift({
+    id: Date.now(),
+    text: decoded,
+    platform: selectedPlatform,
+    lang: selectedOutLang,
+    date: new Date().toLocaleDateString(currentLang === 'ar' ? 'ar-DZ' : currentLang === 'fr' ? 'fr-FR' : 'en-US')
+  });
+  setHistory(history.slice(0, 50));
+  btn.textContent = t('btn_saved');
+  btn.classList.add('saved');
+  setTimeout(() => { btn.textContent = t('btn_save'); btn.classList.remove('saved'); }, 2000);
+  renderHistory();
+}
+
+function renderHistory() {
+  const grid = document.getElementById('historyGrid');
+  const history = getHistory();
+
+  if (!history.length) {
+    grid.innerHTML = `<div class="empty-history"><span class="emoji">📂</span><span>${t('hist_empty')}</span></div>`;
+    return;
+  }
+
+  grid.innerHTML = history.map(item => `
+    <div class="history-item" id="hi_${item.id}">
+      <div class="history-meta">
+        <div class="history-platform">${item.platform} · ${item.lang}</div>
+        <div class="history-text">${escHtml(item.text)}</div>
+        <div class="history-date">${item.date}</div>
+      </div>
+      <div class="history-actions">
+        <button class="btn-hist" onclick="copyHistPost('${escAttr(item.text)}')">${t('hist_copy')}</button>
+        <button class="btn-hist btn-hist-del" onclick="deleteHistPost(${item.id})">${t('hist_del')}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function copyHistPost(text) {
+  const decoded = text.replace(/\\n/g, '\n').replace(/\\'/g, "'");
+  navigator.clipboard.writeText(decoded);
+}
+
+function deleteHistPost(id) {
+  setHistory(getHistory().filter(i => i.id !== id));
+  renderHistory();
+}
+
+function clearAllHistory() {
+  if (confirm(currentLang === 'ar' ? 'هل أنت متأكد؟' : currentLang === 'fr' ? 'Êtes-vous sûr?' : 'Are you sure?')) {
+    setHistory([]);
+    renderHistory();
+  }
+}
+
+// ─── WhatsApp ───
+function openWhatsApp() {
+  const msg = encodeURIComponent(currentLang === 'ar'
+    ? 'مرحباً، أريد الاشتراك في WAYA AI 🌟'
+    : currentLang === 'fr'
+    ? 'Bonjour, je veux m\'abonner à WAYA AI 🌟'
+    : 'Hello, I want to subscribe to WAYA AI 🌟');
+  // Replace with real number — format: 213XXXXXXXXX for Algeria
+  window.open(`https://wa.me/213XXXXXXXXX?text=${msg}`, '_blank');
+}
+
+document.getElementById('waBtn').href = `https://wa.me/213XXXXXXXXX?text=${encodeURIComponent('مرحباً، أريد معرفة المزيد عن WAYA AI 🌟')}`;
+document.getElementById('waBtn').addEventListener('click', e => {
+  e.preventDefault();
+  openWhatsApp();
+});
+
+// ─── Helpers ───
+function showError(msg) {
+  const box = document.getElementById('errorBox');
+  box.textContent = msg;
+  box.classList.add('show');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function escAttr(s) {
+  return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,'\\n');
+}
+
+// ─── Init ───
+renderHistory();
+</script>
+</body>
+</html>
